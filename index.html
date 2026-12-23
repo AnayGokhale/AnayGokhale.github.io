@@ -60,7 +60,7 @@ figure{margin:0}
 <div class="hero">
 <div class="mid">
 <h1>Anay Gokhale</h1>
-<p class="lead"><strong>I work on perception and localization for robots, mostly drones.</strong> I'm a first-year Electrical and Computer Engineering (Honors) student at UT Austin and the software lead for autonomy and localization on Texas Aerial Robotics' Raytheon Autonomous Vehicle Competition team.</p>
+<p class="lead"><strong>I work on perception and localization for robots, mostly drones.</strong> I'm an Electrical and Computer Engineering Honors student with a Robotics minor at UT Austin and software lead for autonomy and localization on Texas Aerial Robotics' Raytheon Autonomous Vehicle Competition team.</p>
 </div>
 <img class="me" src="media/anay.jpg" width="1096" height="1370" alt="Anay Gokhale">
 </div>
@@ -108,10 +108,10 @@ figure{margin:0}
 <aside class="side">
 <p class="h">Projects</p>
 <ol id="nav2">
-<li><a href="#skysweep">SkySweep<span>2025</span></a></li>
-<li><a href="#lio">Lidar-inertial odometry<span>2026</span></a></li>
-<li><a href="#circuitsim">CircuitSim<span>2026</span></a></li>
 <li><a href="#nfc">NFC reader board<span>2026</span></a></li>
+<li><a href="#lio">Lidar-inertial odometry<span>2026</span></a></li>
+<li><a href="#skysweep">SkySweep<span>2025</span></a></li>
+<li><a href="#circuitsim">CircuitSim<span>2026</span></a></li>
 <li><a href="#dribble">Dribble detection<span>2026</span></a></li>
 </ol>
 <ol>
@@ -142,161 +142,6 @@ figure{margin:0}
 @media(max-width:1100px){.body,.duo{grid-template-columns:1fr}}
 </style>
 
-<article class="pj" id="skysweep">
-<figure><video class="vid" src="media/skysweep.mp4" poster="media/skysweep-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"></video>
-<p class="cap"><b>Fig. 1</b>A precision landing on a piece of trash, first from the ground, then from the drone's own camera as it detects the target and closes the distance.</p></figure>
-<div class="ph"><h2>SkySweep</h2><span>2025</span></div>
-<p class="sub">An autonomous drone that finds, picks up and disposes of trash.</p>
-<div class="body">
-<div>
-<p>SkySweep flies a pattern of GPS waypoints while scanning the ground. When the detector sees trash with more than 65% confidence, the drone switches to precision landing. Once it's down, a claw grabs the item, the drone carries it to a drop-off point, and then it picks up the search where it left off.</p>
-<p>All of this runs as a three-state machine in Python on a Jetson Orin Nano, which commands a Pixhawk 6C flight controller running ArduPilot over MAVLink.</p>
-</div>
-<dl class="spec">
-<div><dt>Compute</dt><dd>Jetson Orin Nano</dd></div>
-<div><dt>Flight controller</dt><dd>Pixhawk 6C, ArduPilot</dd></div>
-<div><dt>Depth camera</dt><dd>RealSense D435i</dd></div>
-<div><dt>Detection</dt><dd>90% mAP@50, 30 FPS</dd></div>
-<div><dt>Landing error</dt><dd>5 cm max, 30+ flights</dd></div>
-<div><dt>Flight time</dt><dd>~26 min (calculated)</dd></div>
-</dl>
-</div>
-
-<style>
-.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0 0;padding:0;list-style:none;counter-reset:st}
-.sm li{border:1px solid var(--ru);padding:14px 16px;position:relative}
-.sm li+li{border-left:0}
-.sm b{display:block;font-weight:500;font-size:15px;margin-bottom:4px}
-.sm span{font-size:14px;color:var(--mu);line-height:1.45;display:block}
-.sm em{font-style:normal;font:12px var(--mono);color:var(--ac);display:block;margin-top:10px}
-@media(max-width:700px){.sm{grid-template-columns:1fr}.sm li+li{border-left:1px solid var(--ru);border-top:0}}
-</style>
-<figure>
-<ol class="sm">
-<li><b>Search</b><span>Fly the GPS waypoint pattern, running the detector on every frame.</span><em>trash at &gt;65% confidence →</em></li>
-<li><b>Precision landing</b><span>Steer over the detection using the box and the depth reading, then descend.</span><em>landed on the target →</em></li>
-<li><b>Grab and deliver</b><span>Close the claw, climb, fly to the drop-off point and release.</span><em>dropped off → back to search</em></li>
-</ol>
-<p class="cap"><b>Fig. 2</b>The state machine. After a drop-off it returns to the next waypoint, and it ends when the search area is covered.</p>
-</figure>
-
-<h3>Detection</h3>
-<div style="max-width:64ch">
-<p>The detector is a YOLO11n model I trained on about 70,000 images. I combined public trash datasets from Roboflow with TACO, augmented them, and added background photos from the actual test field, which cut down false positives on grass and shadows. I compared more than 25 models with different numbers of frozen layers, narrowing the range like a binary search. The best one froze the first 23 layers, so only the detection head was fine-tuned.</p>
-<p>Getting it onto the Jetson was its own problem. The RealSense driver didn't work on JetPack 6, so I had to stay on JetPack 5.1.3, which meant finding PyTorch and TorchVision builds that matched its older CUDA 11.4.</p>
-</div>
-<style>
-.dets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.dets img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--ru)}
-@media(max-width:700px){.dets{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<figure style="margin-top:8px">
-<div class="dets">
-<img src="media/sky-det1.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
-<img src="media/sky-det2.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
-<img src="media/sky-det3.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
-<img src="media/sky-det4.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
-</div>
-<p class="cap"><b>Fig. 3</b>Onboard detections from the drone's camera, including a soda can, a plastic bag, a snack wrapper and a bottle. Each box shows confidence and distance from the depth camera.</p>
-</figure>
-
-<h3>Precision landing</h3>
-<p style="max-width:64ch">The landing controller is the part I'm proudest of. For each frame it measures how far the detection's center is from the middle of the image, as a fraction of half the image width (and height). Multiplying that fraction by half the camera's field of view gives the angle to the target in x and y. With the depth reading, that becomes descent setpoints, and a PID loop flies them. Across more than 30 flight tests, the largest landing error was 5 cm.</p>
-<style>
-.loop{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 0}
-.loop li{display:flex}
-.loop li div{border:1px solid var(--ru);padding:8px 10px;font-size:13.5px;line-height:1.35}
-.loop li div small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
-.loop li+li::before{content:"→";align-self:center;color:var(--ac);padding:0 6px}
-.loop li:last-child div{border-color:var(--ac)}
-</style>
-<figure>
-<ol class="loop">
-<li><div>Depth camera<small>RGB + depth</small></div></li>
-<li><div>YOLO11n<small>30 FPS onboard</small></div></li>
-<li><div>Angle to target<small>offset × half FOV</small></div></li>
-<li><div>Descent setpoints<small>x, y, depth</small></div></li>
-<li><div>PID<small>per axis</small></div></li>
-<li><div>Pixhawk 6C<small>MAVLink</small></div></li>
-</ol>
-<p class="cap"><b>Fig. 4</b>The landing loop. It closes through the drone's own motion: each new frame shows how far it still is from the target.</p>
-</figure>
-
-<h3>Debugging from the flight logs</h3>
-<style>
-.prob{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start;padding:20px 0;border-top:1px solid var(--ru)}
-.prob h4{font-size:16px;font-weight:500;margin:0 0 8px}
-.prob p{max-width:56ch}
-.logs img{display:block;width:100%;height:auto;border:1px solid var(--ru)}
-.logs img+img{margin-top:10px}
-@media(max-width:1100px){.prob{grid-template-columns:1fr}}
-</style>
-<div class="prob">
-<div>
-<h4>It couldn't take off</h4>
-<p>In early tests the drone tilted on the ground and never left it. The flight logs showed the four motors responding unequally to the same throttle. I fixed it by moving the PWM hub that feeds all four ESCs from the FMU outputs to the I/O outputs, and by tuning <code>MOT_THST_EXPO</code> and <code>INS_GYRO_FILTER</code>.</p>
-</div>
-<figure class="logs">
-<img src="media/sky-log-before.jpg" alt="Flight log of motor outputs before the fix, with the four motors diverging" loading="lazy" width="1432" height="397">
-<img src="media/sky-log-after.jpg" alt="Flight log of motor outputs after the fix, with the four motors tracking together" loading="lazy" width="1260" height="301">
-<p class="cap"><b>Fig. 5</b>Motor outputs from the flight logs. Top: an early failed test, with the motors responding unequally. Bottom: after the fix, all four track the throttle together.</p>
-</figure>
-</div>
-<p style="margin-top:20px;max-width:64ch">After more than 100 test flights, SkySweep won three awards at the Greater Austin Regional Science Fair, including a $3,000 scholarship.</p>
-
-
-
-</article>
-
-<article class="pj" id="lio">
-<figure><video class="vid" src="media/lio.mp4" poster="media/lio-poster.jpg" width="1280" height="652" autoplay muted loop playsinline controls preload="metadata"></video>
-<p class="cap"><b>Fig. 6</b>The team's drone flying a loop, sped up 4×. The map builds as it flies, and the trajectory (white) closes back on its start.</p></figure>
-<div class="ph"><h2>Lidar-inertial odometry</h2><span>2026</span></div>
-<p class="sub">GPS-denied localization for Texas Aerial Robotics' ground vehicle and drone.</p>
-<div class="body">
-<div>
-<p>On the ground vehicle I deployed FAST-LIO2 with a Livox MID-360 on a Jetson Orin Nano. It fuses lidar scans with IMU data to estimate the vehicle's pose and build a 3D point-cloud map as it drives, which the vehicle uses for localization and path planning without GPS. In five rover runs on a roughly 50-yard course, it came back to within 10 cm of where it started every time.</p>
-<p>FAST-LIO2 is from the HKU MARS lab; my part was deploying and tuning it on our hardware under JetPack 6.2 and ROS 2 Humble.</p>
-<h3 style="margin-top:20px">Fixing drift on the drone</h3>
-<p>The team's drone runs Point-LIO, and its altitude estimate kept drifting downward. I traced the problem to incorrect gravity readings from the lidar's built-in IMU, then switched the odometry to use the flight controller's IMU instead. On the same course, return-to-start error dropped below 10 cm across more than five runs.</p>
-</div>
-<dl class="spec">
-<div><dt>Lidar</dt><dd>Livox MID-360</dd></div>
-<div><dt>Compute</dt><dd>Jetson Orin Nano</dd></div>
-<div><dt>Software</dt><dd>ROS 2 Humble</dd></div>
-<div><dt>Ground vehicle</dt><dd>FAST-LIO2</dd></div>
-<div><dt>Drone</dt><dd>Point-LIO</dd></div>
-<div><dt>Return-to-start</dt><dd>&lt;10 cm, ~50 yd course</dd></div>
-</dl>
-</div>
-</article>
-
-<article class="pj" id="circuitsim">
-<style>
-.sim{position:relative;aspect-ratio:16/10;background:var(--sf);border:1px solid var(--ru);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
-.sim p{margin:0;color:var(--mu);font-size:15px;max-width:44ch}
-.sim .big{font-size:clamp(20px,2.2vw,26px);font-weight:500;color:var(--ink)}
-.sim iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f7f8fa}
-@media(max-width:700px){.sim iframe{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}}
-</style>
-<figure>
-<div class="sim" id="sim">
-<span class="big">Breadboard Simulator</span>
-<p>The full simulator, running in your browser. It loads a Python runtime, so it takes a few seconds to start.</p>
-</div>
-</figure>
-<div class="ph"><h2>CircuitSim</h2><span>2026</span></div>
-<p class="sub">A SPICE-style circuit simulator that runs in the browser.</p>
-<div style="max-width:64ch">
-<div>
-<p>You wire a circuit on a virtual breadboard. CircuitSim, a solver I wrote from scratch in Python and NumPy, turns that wiring into a netlist using union-find, then solves it with modified nodal analysis, the same method SPICE is built on: each component adds its terms to a system of linear equations, and solving the system gives every node voltage.</p>
-<p>Capacitors and inductors change over time, so they don't fit a single linear solve directly. CircuitSim uses trapezoidal companion models: at every timestep, each one is replaced by an equivalent resistor and current source, and the same solver runs again.</p>
-<p>To check it, I ran it on 25 textbook problems with published answers, and it matched all 32 checks. The Python code compiles to WebAssembly with pygbag and runs on GitHub Pages, with an in-app tutorial and bug reporting.</p>
-<p class="more"><a class="lk" href="https://github.com/AnayGokhale/CircuitSim">Code ↗</a></p>
-</div>
-</div>
-</article>
-
 <article class="pj" id="nfc">
 <style>
 .pcb{border:1px solid var(--ru);background:#121315}
@@ -318,7 +163,7 @@ figure{margin:0}
 </div>
 <div class="pcb-m" id="pcbm" role="img" aria-label="3D model of the NFC reader board, exported from KiCad"><div class="pcb-load">Loading 3D model…</div></div>
 </div>
-<p class="cap"><b>Fig. 7</b>The finished board, rendered from my KiCad file. The four-turn antenna is the coil on the back; nothing but the coil is allowed near it on any layer.</p>
+<p class="cap"><b>Fig. 1</b>The finished board, rendered from my KiCad file. The four-turn antenna is the coil on the back; nothing but the coil is allowed near it on any layer.</p>
 </figure>
 <div class="ph"><h2>NFC reader board</h2><span>2026</span></div>
 <p class="sub">A custom four-layer USB-C board that reads NFC tags for a robotic arm. Layout complete, next stop fabrication.</p>
@@ -364,6 +209,181 @@ figure{margin:0}
 <li><b>RF:</b> probe the antenna driver and tuning voltages at dedicated test points, then tune the antenna to 13.56 MHz.</li>
 <li><b>Range:</b> make 20 read attempts at each distance and count only distances with at least 19 successes. The ACR122U goes through the same test for a direct comparison.</li>
 </ol>
+</article>
+
+<article class="pj" id="lio">
+<figure><video class="vid" src="media/lio.mp4" poster="media/lio-poster.jpg" width="1280" height="652" autoplay muted loop playsinline controls preload="metadata"></video>
+<p class="cap"><b>Fig. 2</b>The team's drone flying a loop, sped up 4×. The map builds as it flies, and the trajectory (white) closes back on its start.</p></figure>
+<div class="ph"><h2>Lidar-inertial odometry</h2><span>2026</span></div>
+<p class="sub">GPS-denied localization for Texas Aerial Robotics' rover and drone.</p>
+<div class="body">
+<div>
+<p>Texas Aerial Robotics is building a drone and a ground rover for the Raytheon Autonomous Vehicle Competition. Both navigate without GPS, so they run lidar-inertial odometry, which fuses lidar scans with IMU data to track the robot's position and build a 3D map as it moves.</p>
+</div>
+<dl class="spec">
+<div><dt>Compute</dt><dd>Jetson Orin Nano</dd></div>
+<div><dt>Software</dt><dd>ROS 2 Humble, JetPack 6.2</dd></div>
+<div><dt>Rover</dt><dd>FAST-LIO2, Livox MID-360</dd></div>
+<div><dt>Drone</dt><dd>Point-LIO, Unitree L2</dd></div>
+<div><dt>Return-to-start</dt><dd>&lt;10 cm, ~50 yd course</dd></div>
+</dl>
+</div>
+<h3>FAST-LIO2 on the rover</h3>
+<div style="max-width:64ch">
+<p>The rover runs FAST-LIO2, an open-source algorithm from the HKU MARS lab. It is a tightly coupled filter: lidar and IMU measurements update a single state estimate, instead of being solved separately and merged afterward. It also registers raw lidar points directly to the map, with no feature-extraction step, so it doesn't depend on a particular scan pattern. My part was getting it running on our hardware.</p>
+<p>I brought up the Ethernet interface and driver for the rover's Livox MID-360 so that it published point clouds and IMU data into ROS 2, then ran FAST-LIO2 on recorded sensor data first. That let me check the odometry before anything drove. On the rover, its output is a live pose and a 3D point-cloud map, which are used for localization and path planning.</p>
+<p>To measure drift, we drove a roughly 50-yard course that ends where it starts and compared the final pose with the first. In five runs, the rover came back to within 10 cm every time.</p>
+</div>
+<h3>Fixing drift on the drone</h3>
+<div style="max-width:64ch">
+<p>The drone carries a different lidar, a Unitree L2, and runs Point-LIO. Its altitude estimate kept drifting downward. A lidar-inertial filter relies on the IMU to tell it which way gravity points and how strong it is. If that reading is wrong, the leftover acceleration is integrated twice and shows up as vertical motion that never happened.</p>
+<p>I traced the drift to incorrect gravity readings from the IMU built into the lidar, and switched the odometry to the flight controller's IMU. On the same course, return-to-start error dropped below 10 cm across more than five runs.</p>
+</div>
+</article>
+
+<article class="pj" id="skysweep">
+<figure><video class="vid" src="media/skysweep.mp4" poster="media/skysweep-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"></video>
+<p class="cap"><b>Fig. 3</b>A precision landing on a piece of trash, first from the ground, then from the drone's own camera as it detects the target and closes the distance.</p></figure>
+<div class="ph"><h2>SkySweep</h2><span>2025</span></div>
+<p class="sub">An autonomous drone that finds, picks up and disposes of trash.</p>
+<div class="body">
+<div>
+<p>SkySweep is a drone that searches an area for trash and picks it up without a pilot. It flies a pattern of GPS waypoints while scanning the ground. When the detector sees trash with more than 65% confidence, the drone switches to precision landing. Once it's down, a claw grabs the item, the drone carries it to a drop-off point, and then it picks up the search where it left off.</p>
+<p>All of this runs as a three-state machine in Python on a Jetson Orin Nano, which commands a Pixhawk 6C flight controller running ArduPilot over MAVLink. I flew more than 100 tests to get it working, and the finished system won three awards at the Greater Austin Regional Science Fair, including a $3,000 scholarship.</p>
+</div>
+<dl class="spec">
+<div><dt>Compute</dt><dd>Jetson Orin Nano</dd></div>
+<div><dt>Flight controller</dt><dd>Pixhawk 6C, ArduPilot</dd></div>
+<div><dt>Depth camera</dt><dd>RealSense D435i</dd></div>
+<div><dt>Detection</dt><dd>90% mAP@50, 30 FPS</dd></div>
+<div><dt>Landing error</dt><dd>5 cm max, 30+ flights</dd></div>
+<div><dt>Flight time</dt><dd>~26 min (calculated)</dd></div>
+</dl>
+</div>
+
+<style>
+.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0 0;padding:0;list-style:none;counter-reset:st}
+.sm li{border:1px solid var(--ru);padding:14px 16px;position:relative}
+.sm li+li{border-left:0}
+.sm b{display:block;font-weight:500;font-size:15px;margin-bottom:4px}
+.sm span{font-size:14px;color:var(--mu);line-height:1.45;display:block}
+.sm em{font-style:normal;font:12px var(--mono);color:var(--ac);display:block;margin-top:10px}
+@media(max-width:700px){.sm{grid-template-columns:1fr}.sm li+li{border-left:1px solid var(--ru);border-top:0}}
+</style>
+<figure>
+<ol class="sm">
+<li><b>Search</b><span>Fly the GPS waypoint pattern, running the detector on every frame.</span><em>trash at &gt;65% confidence →</em></li>
+<li><b>Precision landing</b><span>Steer over the detection using the box and the depth reading, then descend.</span><em>landed on the target →</em></li>
+<li><b>Grab and deliver</b><span>Close the claw, climb, fly to the drop-off point and release.</span><em>dropped off → back to search</em></li>
+</ol>
+<p class="cap"><b>Fig. 4</b>The state machine. After a drop-off it returns to the next waypoint, and it ends when the search area is covered.</p>
+</figure>
+
+<h3>Detection</h3>
+<div style="max-width:64ch">
+<p>The detector is a YOLO11n model fine-tuned on about 70,000 images. I built the set by combining public trash datasets from Roboflow and TACO, then augmenting them. Early models fired on grass and shadows because they had never seen an empty field, so I added and annotated background images from the actual test site.</p>
+<p>To decide how much of the pretrained network to retrain, I ran a layer-freezing ablation across more than 25 models, scoring each on accuracy against training time. I bracketed the search with three baselines (every layer frozen, only the backbone frozen, nothing frozen) and then bisected on freeze depth. The best model freezes the first 23 layers, which keeps the pretrained backbone and neck intact and fine-tunes only the detection head. Moving training from a CPU to a GPU with cached data cut a run from about a week to 6 hours, which made a search that size practical.</p>
+<p>Getting it onto the Jetson was its own problem. The RealSense driver didn't work on JetPack 6, so I had to stay on JetPack 5.1.3, which meant finding PyTorch and TorchVision builds that matched its older CUDA 11.4.</p>
+</div>
+<style>
+.dets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dets img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--ru)}
+@media(max-width:700px){.dets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<figure style="margin-top:8px">
+<div class="dets">
+<img src="media/sky-det1.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
+<img src="media/sky-det2.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
+<img src="media/sky-det3.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
+<img src="media/sky-det4.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
+</div>
+<p class="cap"><b>Fig. 5</b>Onboard detections from the drone's camera, including a soda can, a plastic bag, a snack wrapper and a bottle. Each box shows confidence and distance from the depth camera.</p>
+</figure>
+
+<h3>Precision landing</h3>
+<p style="max-width:64ch">SkySweep has no RTK, so GPS alone can't put a claw on top of a soda can. The final approach is closed on vision instead. When a detection passes the confidence threshold, the Jetson interrupts the waypoint mission, puts the Pixhawk in guided mode and takes over the descent.</p>
+<p style="max-width:64ch">On every frame, the controller takes the offset between the bounding-box centroid and the image center, normalizes it by half the frame size, and scales it by half the camera's field of view to get the angular error in x and y. Combining those angles with the measured depth gives the target's position relative to the drone. After a correction for where the camera is mounted, that becomes a descent setpoint for the PID loop. Across more than 30 flight tests, the largest landing error was 5 cm.</p>
+<p style="max-width:64ch">I also tested commanding pitch, roll and yaw directly. Wind made that unrepeatable: the same command moved the drone anywhere from 0.4 to 1.6 m, so I built the mission on position commands. The other failure was in the link. MAVLink commands sometimes went unacknowledged and left the drone hovering, so the code now retransmits them and confirms touchdown by checking that the motors have stopped. I tested the changes in ArduPilot's software-in-the-loop simulator before flying them.</p>
+<style>
+.loop{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 0}
+.loop li{display:flex}
+.loop li div{border:1px solid var(--ru);padding:8px 10px;font-size:13.5px;line-height:1.35}
+.loop li div small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
+.loop li+li::before{content:"→";align-self:center;color:var(--ac);padding:0 6px}
+.loop li:last-child div{border-color:var(--ac)}
+</style>
+<figure>
+<ol class="loop">
+<li><div>Depth camera<small>RGB + depth</small></div></li>
+<li><div>YOLO11n<small>30 FPS onboard</small></div></li>
+<li><div>Angle to target<small>offset × half FOV</small></div></li>
+<li><div>Descent setpoints<small>x, y, depth</small></div></li>
+<li><div>PID<small>per axis</small></div></li>
+<li><div>Pixhawk 6C<small>MAVLink</small></div></li>
+</ol>
+<p class="cap"><b>Fig. 6</b>The landing loop. It closes through the drone's own motion: each new frame shows how far it still is from the target.</p>
+</figure>
+
+<h3>Debugging from the flight logs</h3>
+<style>
+.prob{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start;padding:20px 0;border-top:1px solid var(--ru)}
+.prob h4{font-size:16px;font-weight:500;margin:0 0 8px}
+.prob p{max-width:56ch}
+.logs img{display:block;width:100%;height:auto;border:1px solid var(--ru)}
+.logs img+img{margin-top:10px}
+@media(max-width:1100px){.prob{grid-template-columns:1fr}}
+</style>
+<div class="prob">
+<div>
+<h4>It couldn't take off</h4>
+<p>In early tests the drone tilted on the ground and never left it. The flight logs showed the four motors responding unequally to the same throttle. I fixed it by moving the PWM hub that feeds all four ESCs from the FMU outputs to the I/O outputs, and by tuning <code>MOT_THST_EXPO</code> and <code>INS_GYRO_FILTER</code>.</p>
+</div>
+<figure class="logs">
+<img src="media/sky-log-before.jpg" alt="Flight log of motor outputs before the fix, with the four motors diverging" loading="lazy" width="1432" height="397">
+<img src="media/sky-log-after.jpg" alt="Flight log of motor outputs after the fix, with the four motors tracking together" loading="lazy" width="1260" height="301">
+<p class="cap"><b>Fig. 7</b>Motor outputs from the flight logs. Top: an early failed test, with the motors responding unequally. Bottom: after the fix, all four track the throttle together.</p>
+</figure>
+</div>
+
+
+
+
+</article>
+
+<article class="pj" id="circuitsim">
+<style>
+.sim{position:relative;aspect-ratio:16/10;background:var(--sf);border:1px solid var(--ru);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.sim p{margin:0;color:var(--mu);font-size:15px;max-width:44ch}
+.sim .big{font-size:clamp(20px,2.2vw,26px);font-weight:500;color:var(--ink)}
+.sim iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f7f8fa}
+@media(max-width:700px){.sim iframe{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}}
+</style>
+<figure>
+<div class="sim" id="sim">
+<span class="big">Breadboard Simulator</span>
+<p>The full simulator, running in your browser. It loads a Python runtime, so it takes a few seconds to start.</p>
+</div>
+</figure>
+<div class="ph"><h2>CircuitSim</h2><span>2026</span></div>
+<p class="sub">A SPICE-style circuit simulator that runs in the browser.</p>
+<div style="max-width:64ch">
+<p>CircuitSim is a virtual breadboard with a real circuit solver behind it. You place batteries, resistors, capacitors, inductors and LEDs, wire them the way you would on a physical board, and watch the voltages and currents change over time. I wrote the solver from scratch in Python and NumPy instead of calling an existing SPICE engine.</p>
+</div>
+<h3>From breadboard to equations</h3>
+<div style="max-width:64ch">
+<p>On a breadboard, the wiring is implied by which holes are connected underneath. The simulator recovers it with union-find: each rail and each five-hole column starts as one electrical node, and every wire merges two of them. Union-find can merge nodes but can't split them, so undoing or deleting a part rebuilds the whole node map from the remaining wires.</p>
+<p>The netlist then goes to modified nodal analysis, the formulation SPICE is built on. Nodal analysis alone can't handle an ideal voltage source, because its current isn't set by its voltage. The modified version adds each battery's current as an extra unknown, and one linear solve returns every node voltage along with the battery currents. Every node also gets a tiny conductance of 10<sup>-12</sup> S to ground, so a part that is left disconnected doesn't make the matrix singular and stop the simulation.</p>
+</div>
+<h3>Simulating over time</h3>
+<div style="max-width:64ch">
+<p>Capacitors and inductors depend on their own history, so a single solve isn't enough. At each timestep I replace them with trapezoidal companion models, a conductance in parallel with a current source set by the previous step, and run the same solver again. The trapezoidal rule adds no artificial damping, so an ideal LC circuit keeps oscillating at full amplitude instead of slowly dying out.</p>
+<p>The timestep can't be fixed, because one circuit may settle in microseconds and the next in seconds. CircuitSim works out each circuit's time constant and advances 1/60 of it per frame, split into ten solver steps. For RC circuits it uses the resistance each capacitor sees. For circuits with inductors it takes the eigenvalues of the full system.</p>
+</div>
+<h3>Checking it and shipping it</h3>
+<div style="max-width:64ch">
+<p>I ran it on 25 textbook problems with published answers, and it matched all 32 checks. The Python code compiles to WebAssembly with pygbag and runs on GitHub Pages, with an in-app tutorial and bug reporting.</p>
+<p class="more"><a class="lk" href="https://github.com/AnayGokhale/CircuitSim">Code ↗</a></p>
+</div>
 </article>
 
 <article class="pj" id="dribble">
