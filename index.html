@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anay Gokhale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17181a;--sf:#1e2023;--ink:#e8e6e1;--mu:#8b8d90;--ru:#2e3034;--ac:#ff4a3d;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'Schibsted Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--ac);outline-offset:3px}
+.w{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+p{margin:0 0 1em}
+figure{margin:0}
+.fig{background:var(--sf);border:1px solid var(--ru);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:14px;line-height:1.45;color:var(--mu)}
+.cap{font-size:13px;color:var(--mu);margin:10px 0 0}
+.cap b{font:400 12px var(--mono);color:var(--ac);margin-right:10px}
+.pj code{font:13px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.lk{border-bottom:1px solid var(--ru);padding-bottom:2px;transition:border-color .15s}
+.lk:hover,.lk:focus-visible{border-color:var(--ac)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.open{min-height:calc(100svh - 150px);display:flex;flex-direction:column;padding-block:24px clamp(40px,7vh,72px)}
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 24px;font-size:15px}
+.top nav{display:flex;gap:clamp(16px,2.6vw,32px);flex-wrap:wrap}
+.top nav a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .15s}
+.top nav a:hover,.top nav a:focus-visible{border-color:var(--ac)}
+.open .mid{margin-top:auto;max-width:720px}
+.open h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:500;letter-spacing:-.035em;margin:0 0 28px}
+.open .lead{font-size:clamp(16px,1.4vw,19px);color:var(--mu);max-width:52ch;margin:0}
+.open .lead strong{color:var(--ink);font-weight:400}
+@media(max-width:820px){.open{min-height:auto}.open .mid{margin-top:72px}}
+</style>
+<style>
+.open{min-height:calc(100svh - 150px);display:flex;flex-direction:column;padding-block:24px clamp(40px,7vh,72px)}
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 24px;font-size:15px}
+.top nav{display:flex;gap:clamp(16px,2.6vw,32px);flex-wrap:wrap}
+.top nav a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .15s}
+.top nav a:hover,.top nav a:focus-visible{border-color:var(--ac)}
+.open .mid{margin-top:auto;max-width:720px}
+.open .hero{margin-top:auto;display:flex;align-items:flex-end;gap:32px clamp(32px,6vw,88px)}
+.open .hero .mid{margin-top:0;flex:0 1 640px}
+.open .me{display:block;width:clamp(240px,29vw,390px);height:auto;flex:none;border:1px solid var(--ru)}
+.open h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:500;letter-spacing:-.035em;margin:0 0 28px}
+.open .lead{font-size:clamp(16px,1.4vw,19px);color:var(--mu);max-width:52ch;margin:0}
+.open .lead strong{color:var(--ink);font-weight:400}
+@media(max-width:820px){.open{min-height:auto}.open .hero{margin-top:72px;flex-direction:column;align-items:flex-start}.open .hero .mid{flex:none}.open .me{width:min(100%,280px)}}
+</style>
+<header class="w open" id="top">
+<div class="top"><span style="color:var(--mu)">Austin, Texas</span>
+<nav><a href="files/Anay_Gokhale_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://github.com/AnayGokhale">GitHub</a><a href="https://linkedin.com/in/anaygokhale">LinkedIn</a><a href="#contact">Email</a></nav></div>
+<div class="hero">
+<div class="mid">
+<h1>Anay Gokhale</h1>
+<p class="lead"><strong>I work on perception and localization for robots, mostly drones.</strong> I'm a first-year Electrical and Computer Engineering (Honors) student at UT Austin and the software lead for autonomy and localization on Texas Aerial Robotics' Raytheon Autonomous Vehicle Competition team.</p>
+</div>
+<img class="me" src="media/anay.jpg" width="1096" height="1370" alt="Anay Gokhale">
+</div>
+</header>
+
+<style>
+.split{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,5vw,80px);border-top:1px solid var(--ru)}
+.side{position:sticky;top:0;align-self:start;padding-top:32px;max-height:100svh;overflow:auto}
+.side .h{font-size:13px;color:var(--mu);margin:0 0 10px}
+.side ol{list-style:none;margin:0 0 28px;padding:0}
+.side li a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--ru);font-size:15px;color:var(--mu);transition:color .15s}
+.side li:last-child a{border-bottom:1px solid var(--ru)}
+.side li a span{font:12px var(--mono)}
+.side li a:hover{color:var(--ink)}
+.side li a.on{color:var(--ink)}
+.side li a.on span{color:var(--ac)}
+.main{padding-top:32px}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:0}.side{position:static;max-height:none;padding-bottom:8px}}
+</style>
+<style>
+#about{border-top:1px solid var(--ru);padding-block:40px clamp(56px,8vw,96px)}
+#about h2{font-size:clamp(26px,2.8vw,34px);line-height:1.1;font-weight:500;letter-spacing:-.015em;margin:0}
+#about h2{font-size:clamp(26px,2.8vw,34px);font-weight:500;letter-spacing:-.015em;margin:0 0 20px}
+.xp{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ru)}
+.xp li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 8.5em;gap:4px 20px;padding:14px 0;border-top:1px solid var(--ru)}
+.xp b{font-weight:500;display:block}
+.xp small{display:block;font-size:14px;color:var(--mu)}
+.xp span{font-size:15px}
+.xp time{font:13px var(--mono);color:var(--mu);text-align:right}
+.aw{font-size:14px;color:var(--mu);margin-top:16px}
+@media(max-width:700px){.xp li{grid-template-columns:minmax(0,1fr) auto}.xp li>span{grid-column:1/-1;grid-row:2}}
+</style>
+<div class="w"><section id="about">
+<div class="ph" style="margin-top:0"><h2>Experience</h2></div>
+<ul class="xp" style="margin-top:16px">
+<li><div><b>The University of Texas at Austin</b><small>B.S. Electrical and Computer Engineering (Honors), Texas Robotics Honors</small></div><span>GPA 4.0/4.0. Engineering Honors; National Merit Scholar. Coursework so far: Vector Calculus, Intro to EE (AC circuits, transistors), Intro to Computing (logic, FSMs, LC-3 assembly).</span><time>2026 to 2029</time></li>
+<li><div><b>Texas Aerial Robotics</b><small>Software lead, autonomy and localization</small></div><span>Lead six software engineers on a 25-person team building a drone and a rover for the Raytheon Autonomous Vehicle Competition. I deployed FAST-LIO2 on the rover and fixed altitude drift in the drone's Point-LIO, so both return within 10 cm of their start.</span><time>Sep 2026 to now</time></li>
+<li><div><b>COOL Autonomy Lab, UT Austin</b><small>Research intern, Prof. Thinh Doan</small></div><span>Trained a YOLOv12 detector to 94% mAP for tracking moving RC cars from the air, running at 40+ FPS on a Jetson Orin Nano. Built and flight-tested a Holybro X650 quadcopter.</span><time>Jun to Aug 2025</time></li>
+<li><div><b>Austin Energy</b><small>Software engineering intern</small></div><span>Automated the generation of relay settings files in Visual Basic, saving $6,000 by removing the need to buy the SEL QuickSet API.</span><time>Jun to Jul 2024</time></li>
+</ul>
+<p class="aw">FAA Part 107 Remote Pilot Certificate</p>
+</section></div>
+
+<div class="w"><div class="split">
+<aside class="side">
+<p class="h">Projects</p>
+<ol id="nav2">
+<li><a href="#skysweep">SkySweep<span>2025</span></a></li>
+<li><a href="#lio">Lidar-inertial odometry<span>2026</span></a></li>
+<li><a href="#circuitsim">CircuitSim<span>2026</span></a></li>
+<li><a href="#nfc">NFC reader board<span>2026</span></a></li>
+<li><a href="#dribble">Dribble detection<span>2026</span></a></li>
+</ol>
+<ol>
+<li><a href="#contact">Contact</a></li>
+</ol>
+</aside>
+
+<main class="main">
+<style>
+.pj{padding-bottom:clamp(32px,4vw,56px)}
+.pj+.pj{border-top:1px solid var(--ru);padding-top:32px}
+.pj .r16{aspect-ratio:16/9}
+.vid{display:block;width:100%;height:auto;background:#000;border:1px solid var(--ru)}.pj .r32{aspect-ratio:3/2}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;margin:22px 0 6px}
+.ph h2{font-size:clamp(26px,2.8vw,34px);line-height:1.1;font-weight:500;letter-spacing:-.015em;margin:0}
+.ph span{font:13px var(--mono);color:var(--mu)}
+.sub{color:var(--mu);font-size:17px;margin:0 0 22px}
+.body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,44px);align-items:start}
+.body p{max-width:60ch}
+.spec{margin:0;font-size:14px}
+.spec div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--ru)}
+.spec div:last-child{border-bottom:1px solid var(--ru)}
+.spec dt{color:var(--mu)}.spec dd{margin:0;text-align:right;font-family:var(--mono);font-size:13px}
+.pj h3{font-size:18px;font-weight:500;margin:28px 0 8px}
+.more{font-size:15px;display:flex;gap:24px;flex-wrap:wrap;margin-top:8px}
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:8px}
+.duo .fig{aspect-ratio:16/10}
+@media(max-width:1100px){.body,.duo{grid-template-columns:1fr}}
+</style>
+
+<article class="pj" id="skysweep">
+<figure><video class="vid" src="media/skysweep.mp4" poster="media/skysweep-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"></video>
+<p class="cap"><b>Fig. 1</b>A precision landing on a piece of trash, first from the ground, then from the drone's own camera as it detects the target and closes the distance.</p></figure>
+<div class="ph"><h2>SkySweep</h2><span>2025</span></div>
+<p class="sub">An autonomous drone that finds, picks up and disposes of trash.</p>
+<div class="body">
+<div>
+<p>SkySweep flies a pattern of GPS waypoints while scanning the ground. When the detector sees trash with more than 65% confidence, the drone switches to precision landing. Once it's down, a claw grabs the item, the drone carries it to a drop-off point, and then it picks up the search where it left off.</p>
+<p>All of this runs as a three-state machine in Python on a Jetson Orin Nano, which commands a Pixhawk 6C flight controller running ArduPilot over MAVLink.</p>
+</div>
+<dl class="spec">
+<div><dt>Compute</dt><dd>Jetson Orin Nano</dd></div>
+<div><dt>Flight controller</dt><dd>Pixhawk 6C, ArduPilot</dd></div>
+<div><dt>Depth camera</dt><dd>RealSense D435i</dd></div>
+<div><dt>Detection</dt><dd>90% mAP@50, 30 FPS</dd></div>
+<div><dt>Landing error</dt><dd>5 cm max, 30+ flights</dd></div>
+<div><dt>Flight time</dt><dd>~26 min (calculated)</dd></div>
+</dl>
+</div>
+
+<style>
+.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0 0;padding:0;list-style:none;counter-reset:st}
+.sm li{border:1px solid var(--ru);padding:14px 16px;position:relative}
+.sm li+li{border-left:0}
+.sm b{display:block;font-weight:500;font-size:15px;margin-bottom:4px}
+.sm span{font-size:14px;color:var(--mu);line-height:1.45;display:block}
+.sm em{font-style:normal;font:12px var(--mono);color:var(--ac);display:block;margin-top:10px}
+@media(max-width:700px){.sm{grid-template-columns:1fr}.sm li+li{border-left:1px solid var(--ru);border-top:0}}
+</style>
+<figure>
+<ol class="sm">
+<li><b>Search</b><span>Fly the GPS waypoint pattern, running the detector on every frame.</span><em>trash at &gt;65% confidence →</em></li>
+<li><b>Precision landing</b><span>Steer over the detection using the box and the depth reading, then descend.</span><em>landed on the target →</em></li>
+<li><b>Grab and deliver</b><span>Close the claw, climb, fly to the drop-off point and release.</span><em>dropped off → back to search</em></li>
+</ol>
+<p class="cap"><b>Fig. 2</b>The state machine. After a drop-off it returns to the next waypoint, and it ends when the search area is covered.</p>
+</figure>
+
+<h3>Detection</h3>
+<div style="max-width:64ch">
+<p>The detector is a YOLO11n model I trained on about 70,000 images. I combined public trash datasets from Roboflow with TACO, augmented them, and added background photos from the actual test field, which cut down false positives on grass and shadows. I compared more than 25 models with different numbers of frozen layers, narrowing the range like a binary search. The best one froze the first 23 layers, so only the detection head was fine-tuned.</p>
+<p>Getting it onto the Jetson was its own problem. The RealSense driver didn't work on JetPack 6, so I had to stay on JetPack 5.1.3, which meant finding PyTorch and TorchVision builds that matched its older CUDA 11.4.</p>
+</div>
+<style>
+.dets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dets img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--ru)}
+@media(max-width:700px){.dets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<figure style="margin-top:8px">
+<div class="dets">
+<img src="media/sky-det1.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
+<img src="media/sky-det2.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
+<img src="media/sky-det3.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
+<img src="media/sky-det4.jpg" alt="Onboard camera frame with a piece of trash boxed by the detector" loading="lazy">
+</div>
+<p class="cap"><b>Fig. 3</b>Onboard detections from the drone's camera, including a soda can, a plastic bag, a snack wrapper and a bottle. Each box shows confidence and distance from the depth camera.</p>
+</figure>
+
+<h3>Precision landing</h3>
+<p style="max-width:64ch">The landing controller is the part I'm proudest of. For each frame it measures how far the detection's center is from the middle of the image, as a fraction of half the image width (and height). Multiplying that fraction by half the camera's field of view gives the angle to the target in x and y. With the depth reading, that becomes descent setpoints, and a PID loop flies them. Across more than 30 flight tests, the largest landing error was 5 cm.</p>
+<style>
+.loop{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 0}
+.loop li{display:flex}
+.loop li div{border:1px solid var(--ru);padding:8px 10px;font-size:13.5px;line-height:1.35}
+.loop li div small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
+.loop li+li::before{content:"→";align-self:center;color:var(--ac);padding:0 6px}
+.loop li:last-child div{border-color:var(--ac)}
+</style>
+<figure>
+<ol class="loop">
+<li><div>Depth camera<small>RGB + depth</small></div></li>
+<li><div>YOLO11n<small>30 FPS onboard</small></div></li>
+<li><div>Angle to target<small>offset × half FOV</small></div></li>
+<li><div>Descent setpoints<small>x, y, depth</small></div></li>
+<li><div>PID<small>per axis</small></div></li>
+<li><div>Pixhawk 6C<small>MAVLink</small></div></li>
+</ol>
+<p class="cap"><b>Fig. 4</b>The landing loop. It closes through the drone's own motion: each new frame shows how far it still is from the target.</p>
+</figure>
+
+<h3>Debugging from the flight logs</h3>
+<style>
+.prob{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start;padding:20px 0;border-top:1px solid var(--ru)}
+.prob h4{font-size:16px;font-weight:500;margin:0 0 8px}
+.prob p{max-width:56ch}
+.logs img{display:block;width:100%;height:auto;border:1px solid var(--ru)}
+.logs img+img{margin-top:10px}
+@media(max-width:1100px){.prob{grid-template-columns:1fr}}
+</style>
+<div class="prob">
+<div>
+<h4>It couldn't take off</h4>
+<p>In early tests the drone tilted on the ground and never left it. The flight logs showed the four motors responding unequally to the same throttle. I fixed it by moving the PWM hub that feeds all four ESCs from the FMU outputs to the I/O outputs, and by tuning <code>MOT_THST_EXPO</code> and <code>INS_GYRO_FILTER</code>.</p>
+</div>
+<figure class="logs">
+<img src="media/sky-log-before.jpg" alt="Flight log of motor outputs before the fix, with the four motors diverging" loading="lazy" width="1432" height="397">
+<img src="media/sky-log-after.jpg" alt="Flight log of motor outputs after the fix, with the four motors tracking together" loading="lazy" width="1260" height="301">
+<p class="cap"><b>Fig. 5</b>Motor outputs from the flight logs. Top: an early failed test, with the motors responding unequally. Bottom: after the fix, all four track the throttle together.</p>
+</figure>
+</div>
+<p style="margin-top:20px;max-width:64ch">After more than 100 test flights, SkySweep won three awards at the Greater Austin Regional Science Fair, including a $3,000 scholarship.</p>
+
+
+
+</article>
+
+<article class="pj" id="lio">
+<figure><video class="vid" src="media/lio.mp4" poster="media/lio-poster.jpg" width="1280" height="652" autoplay muted loop playsinline controls preload="metadata"></video>
+<p class="cap"><b>Fig. 6</b>The team's drone flying a loop, sped up 4×. The map builds as it flies, and the trajectory (white) closes back on its start.</p></figure>
+<div class="ph"><h2>Lidar-inertial odometry</h2><span>2026</span></div>
+<p class="sub">GPS-denied localization for Texas Aerial Robotics' ground vehicle and drone.</p>
+<div class="body">
+<div>
+<p>On the ground vehicle I deployed FAST-LIO2 with a Livox MID-360 on a Jetson Orin Nano. It fuses lidar scans with IMU data to estimate the vehicle's pose and build a 3D point-cloud map as it drives, which the vehicle uses for localization and path planning without GPS. In five rover runs on a roughly 50-yard course, it came back to within 10 cm of where it started every time.</p>
+<p>FAST-LIO2 is from the HKU MARS lab; my part was deploying and tuning it on our hardware under JetPack 6.2 and ROS 2 Humble.</p>
+<h3 style="margin-top:20px">Fixing drift on the drone</h3>
+<p>The team's drone runs Point-LIO, and its altitude estimate kept drifting downward. I traced the problem to incorrect gravity readings from the lidar's built-in IMU, then switched the odometry to use the flight controller's IMU instead. On the same course, return-to-start error dropped below 10 cm across more than five runs.</p>
+</div>
+<dl class="spec">
+<div><dt>Lidar</dt><dd>Livox MID-360</dd></div>
+<div><dt>Compute</dt><dd>Jetson Orin Nano</dd></div>
+<div><dt>Software</dt><dd>ROS 2 Humble</dd></div>
+<div><dt>Ground vehicle</dt><dd>FAST-LIO2</dd></div>
+<div><dt>Drone</dt><dd>Point-LIO</dd></div>
+<div><dt>Return-to-start</dt><dd>&lt;10 cm, ~50 yd course</dd></div>
+</dl>
+</div>
+</article>
+
+<article class="pj" id="circuitsim">
+<style>
+.sim{position:relative;aspect-ratio:16/10;background:var(--sf);border:1px solid var(--ru);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.sim p{margin:0;color:var(--mu);font-size:15px;max-width:44ch}
+.sim .big{font-size:clamp(20px,2.2vw,26px);font-weight:500;color:var(--ink)}
+.sim iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f7f8fa}
+@media(max-width:700px){.sim iframe{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}}
+</style>
+<figure>
+<div class="sim" id="sim">
+<span class="big">Breadboard Simulator</span>
+<p>The full simulator, running in your browser. It loads a Python runtime, so it takes a few seconds to start.</p>
+</div>
+</figure>
+<div class="ph"><h2>CircuitSim</h2><span>2026</span></div>
+<p class="sub">A SPICE-style circuit simulator that runs in the browser.</p>
+<div style="max-width:64ch">
+<div>
+<p>You wire a circuit on a virtual breadboard. CircuitSim, a solver I wrote from scratch in Python and NumPy, turns that wiring into a netlist using union-find, then solves it with modified nodal analysis, the same method SPICE is built on: each component adds its terms to a system of linear equations, and solving the system gives every node voltage.</p>
+<p>Capacitors and inductors change over time, so they don't fit a single linear solve directly. CircuitSim uses trapezoidal companion models: at every timestep, each one is replaced by an equivalent resistor and current source, and the same solver runs again.</p>
+<p>To check it, I ran it on 25 textbook problems with published answers, and it matched all 32 checks. The Python code compiles to WebAssembly with pygbag and runs on GitHub Pages, with an in-app tutorial and bug reporting.</p>
+<p class="more"><a class="lk" href="https://github.com/AnayGokhale/CircuitSim">Code ↗</a></p>
+</div>
+</div>
+</article>
+
+<article class="pj" id="nfc">
+<style>
+.pcb{border:1px solid var(--ru);background:#121315}
+.pcb-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--ru);font-size:14px}
+.pcb-z{display:flex;gap:4px}
+.pcb-z button{font:14px var(--mono);color:var(--ink);background:none;border:1px solid var(--ru);min-width:36px;height:32px;cursor:pointer}
+.pcb-z button[data-m="flip"]{font-family:var(--sans);padding:0 10px}
+.pcb-z button:hover{border-color:var(--mu)}
+.pcb-m{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:grab}
+.pcb-m:active{cursor:grabbing}
+.pcb-m canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pcb-h{color:var(--mu)}
+.pcb-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:14px}
+</style>
+<figure>
+<div class="pcb" id="pcb3">
+<div class="pcb-bar"><span class="pcb-h">Drag to rotate, pinch or Ctrl+scroll to zoom.</span>
+<div class="pcb-z"><button type="button" data-m="1.25" aria-label="Zoom in on the 3D model">+</button><button type="button" data-m="0.8" aria-label="Zoom out of the 3D model">−</button><button type="button" data-m="0" aria-label="Reset the 3D view">⟲</button><button type="button" data-m="flip" aria-label="Flip the board over">Flip</button></div>
+</div>
+<div class="pcb-m" id="pcbm" role="img" aria-label="3D model of the NFC reader board, exported from KiCad"><div class="pcb-load">Loading 3D model…</div></div>
+</div>
+<p class="cap"><b>Fig. 7</b>The finished board, rendered from my KiCad file. The four-turn antenna is the coil on the back; nothing but the coil is allowed near it on any layer.</p>
+</figure>
+<div class="ph"><h2>NFC reader board</h2><span>2026</span></div>
+<p class="sub">A custom four-layer USB-C board that reads NFC tags for a robotic arm. Layout complete, next stop fabrication.</p>
+<style>
+.nfc-d{margin:0;padding:0;list-style:none}
+.nfc-d li{padding:14px 0;border-top:1px solid var(--ru);max-width:64ch}
+.nfc-d li:last-child{border-bottom:1px solid var(--ru)}
+.nfc-d b{display:block;font-weight:500;margin-bottom:4px}
+.nfc-t{margin:0 0 1em;padding-left:1.4em;max-width:64ch}
+.nfc-t li{margin-bottom:8px;padding-left:4px}
+.nfc-t li::marker{font-family:var(--mono);font-size:13px;color:var(--ac)}
+.nfc-t b{font-weight:500}
+</style>
+<div class="body">
+<div>
+<p>I designed this board for Texas Aerial Robotics. Our arm picks up a foam cube, about 6 inches on a side, with an NFC tag somewhere in or on it. Because we don't know which side the tag is on, the plan is to drop the cube into a box with readers on its inside faces and have an NVIDIA Jetson ask each one to scan.</p>
+<p>Each reader is a single board that needs only a USB-C cable. An STM32L476 microcontroller controls ST's ST25R3916B reader chip over SPI, and the chip drives a 47 × 34 mm, four-turn antenna made from the board's own copper. I converted the antenna from ST's X-NUCLEO-NFC08A1 reference design into a KiCad footprint, then designed my own board around it.</p>
+</div>
+<dl class="spec">
+<div><dt>Reader IC</dt><dd>ST25R3916B</dd></div>
+<div><dt>Microcontroller</dt><dd>STM32L476RG</dd></div>
+<div><dt>Interface</dt><dd>SPI + IRQ, USB-C to host</dd></div>
+<div><dt>Antenna</dt><dd>47×34 mm, 4 turns, 13.56 MHz</dd></div>
+<div><dt>Tuning</dt><dd>3 voltage-controlled caps</dd></div>
+<div><dt>Board</dt><dd>4 layers, 95×60 mm</dd></div>
+<div><dt>Power</dt><dd>USB-C; 5 V RF, 3.3 V logic</dd></div>
+<div><dt>Protection</dt><dd>USBLC6 ESD</dd></div>
+<div><dt>Debug</dt><dd>10-pin SWD, 5 test points</dd></div>
+<div><dt>Tools</dt><dd>KiCad 10</dd></div>
+</dl>
+</div>
+<h3>Design decisions</h3>
+<ul class="nfc-d">
+<li><b>A tunable antenna, not a fixed one.</b>An antenna matched on paper drifts once it's on a real board, next to real objects. I used three voltage-controlled capacitors that the ST25R3916B can adjust electronically, plus six empty capacitor footprints for changes by hand. If the first match is off, I can fix it with a soldering iron instead of ordering new boards.</li>
+<li><b>Four layers, to protect the RF section.</b>The antenna circuit stays on the top layer over an unbroken ground plane, while slower signals such as SPI, debug and reset can run on the back. Copper fills stop short of the antenna on every layer, because solid copper there would weaken the field and shift the tuning.</li>
+<li><b>Smaller than the reader it's measured against.</b>I set the ACR122U, a common off-the-shelf USB reader, as the size limit. At 95 × 60 mm, my board has a smaller footprint than the ACR122U's 98 × 65 mm case, with the antenna built in.</li>
+</ul>
+<h3>Testing</h3>
+<p style="max-width:64ch">The goal is a reliable read at 5 cm, matching the ACR122U's rated range. The design has passed its electrical rule check, and I've reviewed every remaining layout message. Once the boards arrive, I'll test in stages, so that any fault can be traced to one part of the circuit:</p>
+<ol class="nfc-t">
+<li><b>Power:</b> check the 5 V and 3.3 V rails before anything else runs.</li>
+<li><b>Digital:</b> program the microcontroller over SWD, then confirm it can talk to the reader chip over SPI.</li>
+<li><b>RF:</b> probe the antenna driver and tuning voltages at dedicated test points, then tune the antenna to 13.56 MHz.</li>
+<li><b>Range:</b> make 20 read attempts at each distance and count only distances with at least 19 successes. The ACR122U goes through the same test for a direct comparison.</li>
+</ol>
+</article>
+
+<article class="pj" id="dribble">
+<figure><video class="vid" src="media/dribble.mp4" poster="media/dribble-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"></video>
+<p class="cap"><b>Fig. 8</b>The detector running on game footage, with its dribble and pass counts at top left.</p></figure>
+<div class="ph"><h2>Dribble detection</h2><span>2026</span></div>
+<p class="sub">Computer vision for an assistive-tech class project: a lap tray that pulses on every dribble, so a wheelchair user can feel a game.</p>
+<div class="body">
+<div>
+<p>I trained a YOLO26s model to find the ball and players. A single frame can't show a dribble, since a ball in the air looks the same whether it's falling, rising or being passed. So the system tracks the ball and players across frames, counts a dribble only when the ball travels more than 1.5 ball widths vertically, and counts a pass when the ball moves from one player to another.</p>
+<p>The model reached an F1 score of 0.82 across all classes; the small ball was the hardest part. The hardware stayed a class prototype.</p>
+</div>
+<dl class="spec">
+<div><dt>Detector</dt><dd>YOLO26s</dd></div>
+<div><dt>Classes</dt><dd>ball, player, hoop</dd></div>
+<div><dt>F1, all classes</dt><dd>0.82</dd></div>
+<div><dt>Dribble rule</dt><dd>&gt;1.5 ball widths vertical</dd></div>
+<div><dt>Output</dt><dd>vibration pulse per dribble</dd></div>
+</dl>
+</div>
+</article>
+</main>
+</div></div>
+
+<style>
+footer{border-top:1px solid var(--ru)}
+footer .w{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px 32px;padding-block:28px 40px;font-size:15px}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+</style>
+<footer id="contact"><div class="w">
+<nav><span>anayg.gokhale@gmail.com</span><a class="lk" href="https://github.com/AnayGokhale">GitHub</a><a class="lk" href="https://linkedin.com/in/anaygokhale">LinkedIn</a><a class="lk" href="files/Anay_Gokhale_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></nav>
+<span style="color:var(--mu);font-size:13px">Updated December 2026</span>
+</div></footer>
+
+<script>
+{
+const links=[...document.querySelectorAll('.side ol a')];
+const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+const mark=()=>{const y=innerHeight*0.35;let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)cur=i;});links.forEach((a,i)=>a.classList.toggle('on',i===cur));};
+addEventListener('scroll',mark,{passive:true});
+const sim=document.getElementById('sim');
+new IntersectionObserver((es,ob)=>{
+ if(!es.some(e=>e.isIntersecting))return;ob.disconnect();
+ const f=document.createElement('iframe');f.src='https://anaygokhale.github.io/CircuitSim/';f.title='CircuitSim, running live';f.allow='autoplay; fullscreen';sim.appendChild(f);
+ // While it loads, the simulator takes keyboard focus, which would stop the arrow keys scrolling this page.
+ // Its Launch button also never appears if the browser already allows sound, so show it once the simulator is running.
+ // It also blocks the scroll wheel, so keep the wheel scrolling the page.
+ let n=0,ready=0,wheel=false;const t=setInterval(()=>{
+  try{const w=f.contentWindow,d=w.document,b=d.getElementById('start-btn'),c=d.getElementById('canvas');
+   if(b&&c){if(!wheel){wheel=true;w.addEventListener('wheel',e=>e.stopImmediatePropagation(),{capture:true,passive:true});}
+    if(ready||b.offsetParent)ready++;else if(c.width>1){w.showStartButton();ready++;}}}catch(e){}
+  if(document.activeElement===f&&!sim.matches(':hover'))f.blur();
+  if(ready>8||++n>240)clearInterval(t);
+ },500);
+},{rootMargin:'600px 0px'}).observe(sim);
+
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.pause();v.removeAttribute('autoplay')});}catch(e){}
+addEventListener('resize',mark);mark();
+}
+
+{
+const M=document.getElementById('pcbm');
+new IntersectionObserver((es,ob)=>{if(!es.some(e=>e.isIntersecting))return;ob.disconnect();
+ import('./js/board3d.js').then(m=>m.mount(M,document.querySelectorAll('#pcb3 [data-m]'),'media/nfc-board.glb')).catch(()=>{M.innerHTML='<div class="pcb-load">The 3D model could not load.</div>';});
+},{rootMargin:'600px 0px'}).observe(M);
+}
+</script>
+</body>
+</html>
